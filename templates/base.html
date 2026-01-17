@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>FlaskShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>  
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🛒 FlaskShop</a>
+
+        <!-- Form search + kategori -->
+        <form id="filter-form" method="get" class="d-flex gap-2">
+            <input name="search" type="text" class="form-control" placeholder="Cari produk..." value="{{ search_val }}">
+            
+            <select name="category" class="form-control" onchange="this.form.submit()">
+                <option value="">Semua Kategori</option>
+                {% for c in categories %}
+                <option value="{{ c }}" {% if c==selected_category %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn btn-primary">Cari</button>
+        </form>
+
+        <a href="/cart" class="btn btn-warning ms-3">Cart</a>
+    </div>
+</nav>
+
+<div class="container my-4">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
